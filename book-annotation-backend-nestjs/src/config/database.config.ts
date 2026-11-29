@@ -18,7 +18,7 @@ type DatabaseEnvironment = Pick<
   | 'DATABASE_NAME'
 >;
 
-/** Connection options shared by the Nest app and the TypeORM CLI (migrations). */
+// Connection options shared by the Nest app and the TypeORM CLI (migrations)
 export const baseDatabaseOptions = (
   environment: DatabaseEnvironment,
 ): PostgresConnectionOptions => ({

@@ -2,7 +2,6 @@ import { Column, Entity, PrimaryColumn,
   JoinColumn, OneToOne,
   UpdateDateColumn,
 } from 'typeorm';
-import { numericTransformer } from '../database/transformers/numeric.transformer';
 import { FontFamily } from './enums/font-family.enum';
 import { ReadingWidth } from './enums/reading-width.enum';
 import { Theme } from './enums/theme.enum';
@@ -32,7 +31,11 @@ export class ReadingPreferences {
     scale: 2,
     // A raw SQL default: a plain 1.85 makes every migration:generate report a false change.
     default: () => '1.85',
-    transformer: numericTransformer,
+    // Postgres returns numeric as a string, so convert it back to a number.
+    transformer: {
+      to: (value: number) => value,
+      from: (value: string | null) => (value === null ? null : Number(value)),
+    },
   })
   lineHeight: number;
 
