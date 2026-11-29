@@ -5,7 +5,6 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FindOptionsWhere, Repository } from 'typeorm';
-import { escapeLikePattern } from '../../common/utils/escape-like-pattern';
 import { GetAnnotationsQueryDto } from '../../dtos/annotations/get-annotations-query.dto';
 import { AnnotationResponse } from '../../dtos/annotations/annotation.response';
 import { CreateAnnotationDto } from '../../dtos/annotations/create-annotation.dto';
@@ -112,7 +111,7 @@ export class AnnotationsService {
     if (query.q) {
       annotationsQuery.andWhere(
         '(annotation.comment ILIKE :search OR work.title ILIKE :search OR work.author ILIKE :search)',
-        { search: `%${escapeLikePattern(query.q)}%` },
+        { search: `%${query.q}%` },
       );
     }
 

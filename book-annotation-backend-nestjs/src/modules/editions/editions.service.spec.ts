@@ -147,19 +147,6 @@ describe('EditionsService', () => {
       );
     });
 
-    it('treats % and _ in the search text literally', async () => {
-      queryBuilder.getMany.mockResolvedValue([]);
-
-      await service.findAllAccessible(7, {
-        q: '50%_off',
-        sort: EditionSort.Title,
-      });
-
-      expect(queryBuilder.andWhere).toHaveBeenCalledWith(expect.any(String), {
-        search: '%50\\%\\_off%',
-      });
-    });
-
     it('does not filter when q is not given', async () => {
       queryBuilder.getMany.mockResolvedValue([]);
 

@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, SelectQueryBuilder } from 'typeorm';
-import { escapeLikePattern } from '../../common/utils/escape-like-pattern';
 import { EditionContentResponse } from '../../dtos/editions/edition-content.response';
 import { GetEditionQueryDto } from '../../dtos/editions/get-edition-query.dto';
 import { EditionSort } from '../../models/enums/edition-sort.enum';
@@ -33,7 +32,7 @@ export class EditionsService {
     if (query.q) {
       editionsQuery.andWhere(
         '(work.title ILIKE :search OR work.author ILIKE :search)',
-        { search: `%${escapeLikePattern(query.q)}%` },
+        { search: `%${query.q}%` },
       );
     }
     this.applySort(editionsQuery, query.sort);

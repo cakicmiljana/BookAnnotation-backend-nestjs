@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { escapeLikePattern } from '../../common/utils/escape-like-pattern';
 import { NotebookSearchQueryDto } from '../../dtos/notebook/notebook-search-query.dto';
 import { GetNotebookNotesResponse } from '../../dtos/notes/get-notebook-notes.response';
 import { GetNoteResponse } from '../../dtos/notes/get-note.response';
@@ -68,7 +67,7 @@ export class NotesService {
     if (query.q) {
       notesQuery.andWhere(
         '(note.content ILIKE :search OR work.title ILIKE :search OR work.author ILIKE :search)',
-        { search: `%${escapeLikePattern(query.q)}%` },
+        { search: `%${query.q}%` },
       );
     }
 
