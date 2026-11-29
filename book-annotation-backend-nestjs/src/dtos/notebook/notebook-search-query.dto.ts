@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer';
 import { IsOptional, IsString, MaxLength } from 'class-validator';
-import { trim } from '../../common/transforms/string.transforms';
+import { trim } from '../../common/utils/string.transforms';
 
 export class NotebookSearchQueryDto {
   @IsOptional()

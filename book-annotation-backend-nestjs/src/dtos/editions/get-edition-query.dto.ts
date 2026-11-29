@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer';
 import { IsEnum, IsOptional, IsString, MaxLength } from 'class-validator';
-import { trim } from '../../common/transforms/string.transforms';
+import { trim } from '../../common/utils/string.transforms';
 import { EditionSort } from '../../models/enums/edition-sort.enum';
 
 export class GetEditionQueryDto {

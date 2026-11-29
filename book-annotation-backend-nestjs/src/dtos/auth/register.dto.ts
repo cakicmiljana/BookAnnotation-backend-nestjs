@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer';
 import { IsEmail, IsString, Length, MaxLength } from 'class-validator';
-import { trimAndLowerCase } from '../../common/transforms/string.transforms';
+import { trimAndLowerCase } from '../../common/utils/string.transforms';
 import { UpdateProfileDto } from '../users/update-profile.dto';
 
 export class RegisterDto extends UpdateProfileDto {

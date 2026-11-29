@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 import type { AuthenticatedUser } from '../types/authenticated-user';
 
-// Runs JwtStrategy. Will be registered globally, so every route needs a
+// Runs JwtStrategy. Registered globally in AppModule, so every route needs a
 // valid token unless it is marked with @Public().
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {

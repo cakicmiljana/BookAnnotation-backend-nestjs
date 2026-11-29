@@ -7,7 +7,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
-import { emptyStringToNull } from '../../common/transforms/string.transforms';
+import { emptyStringToNull } from '../../common/utils/string.transforms';
 import { AnnotationColor } from '../../models/enums/annotation-color.enum';
 import { AnnotationTag } from '../../models/enums/annotation-tag.enum';
 

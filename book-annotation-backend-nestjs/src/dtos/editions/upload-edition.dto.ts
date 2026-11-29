@@ -10,7 +10,7 @@ import {
   Min,
   ValidateIf,
 } from 'class-validator';
-import { trim } from '../../common/transforms/string.transforms';
+import { trim } from '../../common/utils/string.transforms';
 
 const hasNoWorkId = (dto: UploadEditionDto): boolean =>
   dto.workId === undefined;

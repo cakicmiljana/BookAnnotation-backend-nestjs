@@ -1,6 +1,6 @@
 import { Transform } from 'class-transformer';
 import { IsString, Length, Matches } from 'class-validator';
-import { trim } from '../../common/transforms/string.transforms';
+import { trim } from '../../common/utils/string.transforms';
 
 export class UpdateProfileDto {
   // 3–30 characters: letters, digits, `_`, `.` or `-`
