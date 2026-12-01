@@ -21,12 +21,11 @@ import { LibraryService } from './library.service';
 export class LibraryController {
   constructor(private readonly libraryService: LibraryService) {}
 
-  /** Sorted by lastOpenedAt DESC NULLS LAST, then addedAt DESC. */
   @Get()
-  findAll(
+  getAll(
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<GetLibraryItemResponse[]> {
-    return this.libraryService.findAll(user.id);
+    return this.libraryService.getAll(user.id);
   }
 
   @Put(':editionId')
@@ -37,7 +36,7 @@ export class LibraryController {
     return this.libraryService.add(user.id, editionId);
   }
 
-  /** Removes the entry only; annotations and notes stay. */
+  // removes the entry only, annotations and notes stay
   @HttpCode(HttpStatus.NO_CONTENT)
   @Delete(':editionId')
   remove(

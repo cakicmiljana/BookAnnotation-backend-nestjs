@@ -15,8 +15,8 @@ export class LibraryService {
     private readonly editionsService: EditionsService,
   ) {}
 
-  // The first item is the one shown "On your reading desk".
-  async findAll(userId: number): Promise<GetLibraryItemResponse[]> {
+  // first item is the one shown "On your reading desk"
+  async getAll(userId: number): Promise<GetLibraryItemResponse[]> {
     const entries = await this.libraryRepository
       .createQueryBuilder('entry')
       .innerJoinAndSelect('entry.edition', 'edition')
@@ -29,7 +29,6 @@ export class LibraryService {
     return entries.map((entry) => toLibraryItemResponse(entry, userId));
   }
 
-  // Adding an edition that is already in the library returns the existing entry.
   async add(userId: number, editionId: number): Promise<GetLibraryItemResponse> {
     const edition = await this.editionsService.findAccessibleEdition(
       editionId,
@@ -71,7 +70,7 @@ export class LibraryService {
     return toLibraryItemResponse(saved, userId);
   }
 
-  // Returns the existing entry, or a new one that is not saved yet.
+  // returns the existing entry, or creates a new one
   private async findOrPrepareEntry(
     userId: number,
     edition: Edition,

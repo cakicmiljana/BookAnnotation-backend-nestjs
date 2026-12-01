@@ -78,7 +78,7 @@ describe('NotesService', () => {
     it('returns null when the user has no note yet (the controller answers 204)', async () => {
       notesRepository.findOneBy.mockResolvedValue(null);
 
-      await expect(service.findNote(7, 1)).resolves.toBeNull();
+      await expect(service.getNote(7, 1)).resolves.toBeNull();
     });
   });
 });

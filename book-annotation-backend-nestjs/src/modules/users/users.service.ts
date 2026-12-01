@@ -24,12 +24,12 @@ export class UsersService {
     return this.usersRepository.findOneBy({ id: userId });
   }
 
-  // Login accepts a username or an email, in any letter case.
+  // Login accepts username or email, case insensitive
   findByUsernameOrEmail(usernameOrEmail: string): Promise<User | null> {
     return this.usersRepository
       .createQueryBuilder('user')
       .where('LOWER(user.username) = LOWER(:value)', { value: usernameOrEmail })
-      .orWhere('user.email = LOWER(:value)', { value: usernameOrEmail })
+      .orWhere('LOWER(user.email) = LOWER(:value)', { value: usernameOrEmail })
       .getOne();
   }
 
@@ -74,7 +74,7 @@ export class UsersService {
     await this.usersRepository.save(user);
   }
 
-  // To make password required, throw here when it is undefined.
+  // to make password required, throw here when it is undefined
   private async checkCurrentPassword(
     user: User,
     currentPassword: string | undefined,
@@ -97,8 +97,8 @@ export class UsersService {
     return user;
   }
 
-  // withDeleted(): a soft-deleted user still owns their username.
-  // ignoredUserId lets a user keep their own username, e.g. "ana" -> "Ana".
+  // withDeleted(): a soft deleted user still owns their username
+  // ignoredUserId lets a user keep their own username, npr. "ana" -> "Ana"
   private async ensureUsernameIsFree(
     username: string,
     ignoredUserId?: number,

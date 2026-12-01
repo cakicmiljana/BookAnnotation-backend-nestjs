@@ -20,15 +20,15 @@ export class NotesService {
     private readonly editionsService: EditionsService,
   ) {}
 
-  async findNote(userId: number, editionId: number): Promise<GetNoteResponse | null> {
+  async getNote(userId: number, editionId: number): Promise<GetNoteResponse | null> {
     await this.editionsService.findAccessibleEdition(editionId, userId);
 
     const note = await this.notesRepository.findOneBy({ userId, editionId });
     return note ? toNoteResponse(note) : null;
   }
 
-  // One note per user and edition: the first call creates it, later calls
-  // update the same row.
+  // one note per user and edition
+  // the first call creates it, later calls update the same row
   async upsert(
     userId: number,
     editionId: number,
@@ -52,8 +52,8 @@ export class NotesService {
     await this.notesRepository.delete({ userId, editionId });
   }
 
-  // all the user's notes, the most recently changed first.
-  // `q` searches the note text and the book's title and author.
+  // all notes, ordered by date
+  // `q` searches the note text and the book's title and author
   async findForNotebook(
     userId: number,
     query: NotebookSearchQueryDto,

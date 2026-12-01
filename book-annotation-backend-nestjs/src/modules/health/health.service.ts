@@ -6,7 +6,7 @@ import { HealthResponse } from '../../dtos/health/health.response';
 export class HealthService {
   constructor(private readonly dataSource: DataSource) {}
 
-  /** The API itself is up if it can answer; the database is checked with `SELECT 1`. */
+  // the API is up if it can answer; the database is checked with SELECT 1
   async check(): Promise<HealthResponse> {
     return {
       status: 'ok',

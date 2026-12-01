@@ -19,7 +19,7 @@ export class BookmarksService {
     private readonly editionsService: EditionsService,
   ) {}
 
-  async findForEdition(
+  async getForEdition(
     userId: number,
     editionId: number,
   ): Promise<BookmarkResponse[]> {
@@ -32,8 +32,7 @@ export class BookmarksService {
     return bookmarks.map(toBookmarkResponse);
   }
 
-  // The reader toggles bookmarks, so adding one that already exists is not an
-  // error: the existing bookmark is returned.
+  // a duplicate offset returns the existing bookmark
   async create(
     userId: number,
     editionId: number,

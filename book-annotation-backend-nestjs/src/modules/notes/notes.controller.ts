@@ -40,7 +40,7 @@ export class NotesController {
     @Param('editionId', ParseIntPipe) editionId: number,
     @Res({ passthrough: true }) response: Response,
   ): Promise<GetNoteResponse | undefined> {
-    const note = await this.notesService.findNote(user.id, editionId);
+    const note = await this.notesService.getNote(user.id, editionId);
     if (!note) {
       response.status(HttpStatus.NO_CONTENT);
       return undefined;
@@ -66,7 +66,6 @@ export class NotesController {
     return this.notesService.remove(user.id, editionId);
   }
 
-  /** Notebook: all book notes, ordered by updatedAt DESC. */
   @Get('me/notes')
   findForNotebook(
     @CurrentUser() user: AuthenticatedUser,

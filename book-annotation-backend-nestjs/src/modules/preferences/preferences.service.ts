@@ -27,7 +27,6 @@ export class PreferencesService {
     private readonly preferencesRepository: Repository<ReadingPreferences>,
   ) {}
 
-  // No row is created by reading; the defaults are returned instead.
   async get(userId: number): Promise<ReadingPreferencesResponse> {
     const preferences = await this.preferencesRepository.findOneBy({ userId });
     if (!preferences) {
@@ -36,7 +35,7 @@ export class PreferencesService {
     return toReadingPreferencesResponse(preferences);
   }
 
-  // Only the fields sent in the request change. The first save creates the row.
+  // the first save creates the row
   async upsert(
     userId: number,
     dto: UpdateReadingPreferencesDto,
@@ -46,7 +45,6 @@ export class PreferencesService {
       existing ??
       this.preferencesRepository.create({ userId, ...DEFAULT_PREFERENCES });
 
-    // The DTO contains only the fields that were sent, so only those change.
     Object.assign(preferences, dto);
 
     const saved = await this.preferencesRepository.save(preferences);
