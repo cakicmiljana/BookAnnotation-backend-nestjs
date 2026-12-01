@@ -11,7 +11,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { GetAnnotationsQueryDto } from '../../dtos/annotations/get-annotations-query.dto';
@@ -22,7 +22,6 @@ import { NotebookAnnotationResponse } from '../../dtos/annotations/notebook-anno
 import { UpdateAnnotationDto } from '../../dtos/annotations/update-annotation.dto';
 import { AnnotationsService } from './annotations.service';
 
-@ApiTags('annotations')
 @ApiBearerAuth()
 @Controller()
 export class AnnotationsController {
@@ -34,7 +33,7 @@ export class AnnotationsController {
     @Param('editionId', ParseIntPipe) editionId: number,
     @Query() query: GetAnnotationsQueryDto,
   ): Promise<AnnotationResponse[]> {
-    return this.annotationsService.findForEdition(user.id, editionId, query);
+    return this.annotationsService.getForEdition(user.id, editionId, query);
   }
 
   @Post('editions/:editionId/annotations')
@@ -64,12 +63,12 @@ export class AnnotationsController {
     return this.annotationsService.remove(user.id, id);
   }
 
-  /** Notebook: annotations across all editions, ordered by edition title, then startOffset. */
+  // annotations across all editions, ordered by edition title, then startOffset
   @Get('me/annotations')
-  findForNotebook(
+  getForNotebook(
     @CurrentUser() user: AuthenticatedUser,
-    @Query() query: GetNotebookAnnotationsQueryDto,
+    @Query() query: GetNotebookAnnotationsQueryDto
   ): Promise<NotebookAnnotationResponse[]> {
-    return this.annotationsService.findForNotebook(user.id, query);
+    return this.annotationsService.getForNotebook(user.id, query);
   }
 }

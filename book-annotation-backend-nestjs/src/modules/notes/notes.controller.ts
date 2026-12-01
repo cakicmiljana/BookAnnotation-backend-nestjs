@@ -15,7 +15,6 @@ import {
   ApiBearerAuth,
   ApiNoContentResponse,
   ApiOkResponse,
-  ApiTags,
 } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
@@ -26,7 +25,6 @@ import { GetNoteResponse } from '../../dtos/notes/get-note.response';
 import { UpsertNoteDto } from '../../dtos/notes/upsert-note.dto';
 import { NotesService } from './notes.service';
 
-@ApiTags('notes')
 @ApiBearerAuth()
 @Controller()
 export class NotesController {

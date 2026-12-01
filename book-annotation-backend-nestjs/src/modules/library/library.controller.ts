@@ -9,14 +9,13 @@ import {
   ParseIntPipe,
   Put,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { GetLibraryItemResponse } from '../../dtos/library/get-library-item.response';
 import { UpdateReadingPositionDto } from '../../dtos/library/update-reading-position.dto';
 import { LibraryService } from './library.service';
 
-@ApiTags('library')
 @ApiBearerAuth()
 @Controller('me/library')
 export class LibraryController {

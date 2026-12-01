@@ -28,8 +28,7 @@ export class AnnotationsService {
     private readonly editionsService: EditionsService,
   ) {}
 
-  // The current user's annotations for one edition, in reading order.
-  async findForEdition(
+  async getForEdition(
     userId: number,
     editionId: number,
     query: GetAnnotationsQueryDto,
@@ -48,11 +47,8 @@ export class AnnotationsService {
     return annotations.map(toAnnotationResponse);
   }
 
-  async create(
-    userId: number,
-    editionId: number,
-    dto: CreateAnnotationDto,
-  ): Promise<AnnotationResponse> {
+  async create(userId: number, editionId: number, dto: CreateAnnotationDto)
+  : Promise<AnnotationResponse> {
     const edition = await this.editionsService.findAccessibleEdition(editionId, userId);
     this.validateOffsetsWithinText(dto.startOffset, dto.endOffset, edition.contentLength);
 
@@ -69,7 +65,7 @@ export class AnnotationsService {
     return toAnnotationResponse(saved);
   }
 
-  // Any field can be patched. When only one offset is sent, the check uses
+  // when only one offset is sent, the check uses
   // the new value together with the stored other one.
   async update(userId: number, annotationId: number,
     dto: UpdateAnnotationDto,
@@ -90,15 +86,14 @@ export class AnnotationsService {
     await this.annotationsRepository.softDelete({ id: annotation.id });
   }
 
-  // Notebook: all the user's annotations across every book.
   // `q` searches the comment and the book's title and author.
-  async findForNotebook(userId: number, query: GetNotebookAnnotationsQueryDto
+  async getForNotebook(userId: number, query: GetNotebookAnnotationsQueryDto
   ): Promise<NotebookAnnotationResponse[]> {
     const annotationsQuery = this.annotationsRepository
       .createQueryBuilder('annotation')
       .innerJoinAndSelect('annotation.edition', 'edition')
       .innerJoinAndSelect('edition.work', 'work')
-      // The excerpt is cut in SQL, so the full texts are never loaded.
+      // content is cut in sql, so the full texts are never loaded
       .addSelect(
         `SUBSTRING(edition.content FROM annotation.startOffset + 1 FOR LEAST(annotation.endOffset - annotation.startOffset, ${EXCERPT_MAX_LENGTH}))`,
         'excerpt',
@@ -120,7 +115,7 @@ export class AnnotationsService {
       .addOrderBy('edition.id', 'ASC')
       .addOrderBy('annotation.startOffset', 'ASC');
 
-    // `entities` and `raw` come back in the same order, one row per annotation.
+    // one row per annotation
     const { entities, raw } = await annotationsQuery.getRawAndEntities<{
       excerpt: string;
     }>();

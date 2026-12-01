@@ -1,12 +1,11 @@
 import { Body, Controller, Get, Put } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { ReadingPreferencesResponse } from '../../dtos/preferences/reading-preferences.response';
 import { UpdateReadingPreferencesDto } from '../../dtos/preferences/update-reading-preferences.dto';
 import { PreferencesService } from './preferences.service';
 
-@ApiTags('preferences')
 @ApiBearerAuth()
 @Controller('me/preferences')
 export class PreferencesController {

@@ -9,14 +9,13 @@ import {
   ParseIntPipe,
   Post,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { BookmarkResponse } from '../../dtos/bookmarks/bookmark.response';
 import { CreateBookmarkDto } from '../../dtos/bookmarks/create-bookmark.dto';
 import { BookmarksService } from './bookmarks.service';
 
-@ApiTags('bookmarks')
 @ApiBearerAuth()
 @Controller()
 export class BookmarksController {
@@ -30,7 +29,6 @@ export class BookmarksController {
     return this.bookmarksService.findForEdition(user.id, editionId);
   }
 
-  /** Idempotent: always 201; a duplicate offset returns the existing bookmark. */
   @Post('editions/:editionId/bookmarks')
   create(
     @CurrentUser() user: AuthenticatedUser,

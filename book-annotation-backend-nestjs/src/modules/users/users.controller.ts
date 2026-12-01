@@ -7,7 +7,7 @@ import {
   Patch,
   Put,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { ChangePasswordDto } from '../../dtos/users/change-password.dto';
@@ -15,7 +15,6 @@ import { UpdateProfileDto } from '../../dtos/users/update-profile.dto';
 import { UserResponse } from '../../dtos/users/user.response';
 import { UsersService } from './users.service';
 
-@ApiTags('me')
 @ApiBearerAuth()
 @Controller('me')
 export class UsersController {

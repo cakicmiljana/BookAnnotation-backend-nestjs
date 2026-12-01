@@ -6,7 +6,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiBearerAuth, ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiConsumes } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { EditionResponse } from '../../dtos/editions/edition.response';
@@ -15,7 +15,6 @@ import { EditionUploadService } from './edition-upload.service';
 
 // POST /api/editions lives in its own module, because uploading needs both
 // EditionsService and WorksService (and WorksModule already uses EditionsModule).
-@ApiTags('editions')
 @ApiBearerAuth()
 @Controller('editions')
 export class UploadController {

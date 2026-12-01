@@ -1,5 +1,5 @@
 import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { EditionContentResponse } from '../../dtos/editions/edition-content.response';
@@ -8,7 +8,6 @@ import { EditionResponse } from '../../dtos/editions/edition.response';
 import { EditionsService } from './editions.service';
 
 // Uploading (POST /api/editions) is in UploadModule.
-@ApiTags('editions')
 @ApiBearerAuth()
 @Controller('editions')
 export class EditionsController {

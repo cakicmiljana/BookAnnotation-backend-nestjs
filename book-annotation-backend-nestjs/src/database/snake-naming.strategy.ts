@@ -1,7 +1,7 @@
 import { DefaultNamingStrategy, NamingStrategyInterface } from 'typeorm';
 import { snakeCase } from 'typeorm/util/StringUtils';
 
-/** camelCase in TypeScript, snake_case in PostgreSQL (`uploadedByUserId` → `uploaded_by_user_id`). */
+// convention - camelCase in TypeScript, snake_case in PostgreSQL
 export class SnakeNamingStrategy
   extends DefaultNamingStrategy
   implements NamingStrategyInterface

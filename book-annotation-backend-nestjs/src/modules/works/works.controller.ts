@@ -1,5 +1,5 @@
 import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { GetEditionQueryDto } from '../../dtos/editions/get-edition-query.dto';
@@ -8,7 +8,6 @@ import { GetWorkResponse } from '../../dtos/works/get-work.response';
 import { EditionsService } from '../editions/editions.service';
 import { WorksService } from './works.service';
 
-@ApiTags('works')
 @ApiBearerAuth()
 @Controller('works')
 export class WorksController {

@@ -7,7 +7,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiBody, ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Public } from '../../common/decorators/public.decorator';
 import { LocalAuthGuard } from '../../common/guards/local-auth.guard';
@@ -19,7 +19,6 @@ import { UserResponse } from '../../dtos/users/user.response';
 import { UsersService } from '../users/users.service';
 import { AuthService } from './auth.service';
 
-@ApiTags('auth')
 @Controller('auth')
 export class AuthController {
   constructor(

@@ -19,10 +19,7 @@ export class WorksService {
     userId: number,
     query: GetEditionQueryDto,
   ): Promise<GetWorkResponse[]> {
-    const editions = await this.editionsService.findAccessibleEditions(
-      userId,
-      query,
-    );
+    const editions = await this.editionsService.findAccessibleEditions(userId, query);
 
     const works: Work[] = [];
     const editionCounts = new Map<number, number>();
@@ -41,18 +38,13 @@ export class WorksService {
     );
   }
 
-  // 404 when the work does not exist, or when the user cannot see any of its
-  // editions (e.g. a work that only has another user's private upload).
   async findOne(userId: number, workId: number): Promise<GetWorkResponse> {
     const work = await this.worksRepository.findOneBy({ id: workId });
     if (!work) {
       throw new NotFoundException(`Work ${workId} was not found`);
     }
 
-    const editionCount = await this.editionsService.countAccessibleByWork(
-      userId,
-      workId,
-    );
+    const editionCount = await this.editionsService.countAccessibleByWork(userId, workId);
     if (editionCount === 0) {
       throw new NotFoundException(`Work ${workId} was not found`);
     }

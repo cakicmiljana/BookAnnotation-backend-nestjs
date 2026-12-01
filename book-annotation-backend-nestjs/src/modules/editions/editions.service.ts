@@ -123,7 +123,7 @@ export class EditionsService {
     return edition.content;
   }
 
-  // shared catalogue (no uploader) + user's own uploads.
+  // shared catalogue (no uploader) + user's own uploads
   private accessibleToUser(userId: number): SelectQueryBuilder<Edition> {
     return this.editionsRepository
       .createQueryBuilder('edition')
