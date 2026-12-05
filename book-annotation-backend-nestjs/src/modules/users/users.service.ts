@@ -74,6 +74,12 @@ export class UsersService {
     await this.usersRepository.save(user);
   }
 
+  // Soft delete: the user can no longer log in, and their token stops working
+  async deactivate(userId: number): Promise<void> {
+    const user = await this.findByIdOrFail(userId);
+    await this.usersRepository.softDelete({ id: user.id });
+  }
+
   // to make password required, throw here when it is undefined
   private async checkCurrentPassword(
     user: User,

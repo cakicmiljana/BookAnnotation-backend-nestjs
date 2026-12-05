@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   HttpStatus,
@@ -40,5 +41,11 @@ export class UsersController {
     @Body() dto: ChangePasswordDto,
   ): Promise<void> {
     return this.usersService.changePassword(user.id, dto);
+  }
+
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Delete()
+  deactivate(@CurrentUser() user: AuthenticatedUser): Promise<void> {
+    return this.usersService.deactivate(user.id);
   }
 }
