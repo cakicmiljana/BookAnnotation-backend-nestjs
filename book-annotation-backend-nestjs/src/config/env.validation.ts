@@ -1,5 +1,6 @@
-import { plainToInstance } from 'class-transformer';
+import { plainToInstance, Transform } from 'class-transformer';
 import {
+  IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -10,8 +11,13 @@ import {
   Max,
   Min,
   MinLength,
+  ValidateIf,
   validateSync,
 } from 'class-validator';
+import { emptyStringToNull } from '../common/utils/string.transforms';
+
+const EMBEDDING_PROVIDERS = ['voyage'];
+const AI_PROVIDERS = ['anthropic'];
 
 export class EnvironmentVariables {
   @IsOptional()
@@ -67,6 +73,45 @@ export class EnvironmentVariables {
   @IsString()
   @Length(8, 72)
   SEED_USER_PASSWORD?: string;
+
+  // Semantic search. Empty provider = fake embeddings for local development.
+  @IsOptional()
+  @Transform(emptyStringToNull)
+  @IsIn(EMBEDDING_PROVIDERS)
+  EMBEDDING_PROVIDER?: string | null;
+
+  @ValidateIf(
+    (environment: EnvironmentVariables) => !!environment.EMBEDDING_PROVIDER,
+  )
+  @IsString()
+  @IsNotEmpty()
+  EMBEDDING_API_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  EMBEDDING_MODEL: string = 'voyage-4';
+
+  // Must match the vector size in the passage_chunks migration
+  @IsOptional()
+  @IsIn([256, 512, 1024, 2048])
+  EMBEDDING_DIMENSIONS: number = 1024;
+
+  // AI analysis. Empty provider = fake answers for local development.
+  @IsOptional()
+  @Transform(emptyStringToNull)
+  @IsIn(AI_PROVIDERS)
+  AI_PROVIDER?: string | null;
+
+  @ValidateIf((environment: EnvironmentVariables) => !!environment.AI_PROVIDER)
+  @IsString()
+  @IsNotEmpty()
+  AI_API_KEY?: string;
+
+  @ValidateIf((environment: EnvironmentVariables) => !!environment.AI_PROVIDER)
+  @IsString()
+  @IsNotEmpty()
+  AI_MODEL?: string;
 }
 
 // Runs once at startup; the app refuses to start with an invalid environment
