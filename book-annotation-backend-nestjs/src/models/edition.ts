@@ -2,6 +2,7 @@ import { Column, Entity, PrimaryGeneratedColumn, CreateDateColumn, DeleteDateCol
   JoinColumn,
   ManyToOne,
 } from 'typeorm';
+import { IndexingStatus } from './enums/indexing-status.enum';
 import { SourceFormat } from './enums/source-format.enum';
 import { User } from './user';
 import { Work } from './work';
@@ -47,6 +48,14 @@ export class Edition {
 
   @Column({ type: 'enum', enum: SourceFormat, enumName: 'source_format' })
   sourceFormat: SourceFormat;
+
+  @Column({
+    type: 'enum',
+    enum: IndexingStatus,
+    enumName: 'indexing_status',
+    default: IndexingStatus.Pending,
+  })
+  indexingStatus: IndexingStatus;
 
   @Column({ type: 'int', nullable: true })
   uploadedByUserId: number | null;

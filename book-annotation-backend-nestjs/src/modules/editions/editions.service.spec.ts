@@ -3,6 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { EditionSort } from '../../models/enums/edition-sort.enum';
 import { Edition } from '../../models/edition';
+import { IndexingStatus } from '../../models/enums/indexing-status.enum';
 import { SourceFormat } from '../../models/enums/source-format.enum';
 import { EditionsService } from './editions.service';
 
@@ -45,6 +46,7 @@ function createGatsby(): Edition {
     content: undefined as unknown as string,
     contentLength: 56674,
     sourceFormat: SourceFormat.Txt,
+    indexingStatus: IndexingStatus.Pending,
     uploadedByUserId: null,
     uploadedByUser: null,
     createdAt: new Date('2026-01-01T00:00:00.000Z'),
