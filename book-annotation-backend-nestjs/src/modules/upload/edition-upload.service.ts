@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { DataSource, EntityManager } from 'typeorm';
 import { normalizeText } from '../../common/utils/normalize-text';
 import { EditionResponse } from '../../dtos/editions/edition.response';
@@ -7,6 +7,10 @@ import { Edition } from '../../models/edition';
 import { SourceFormat } from '../../models/enums/source-format.enum';
 import { LibraryEntry } from '../../models/library-entry';
 import { EditionsService } from '../editions/editions.service';
+import {
+  INDEXING_QUEUE,
+  type IndexingQueue,
+} from '../search/indexing-queue.interface';
 import { WorksService } from '../works/works.service';
 import { detectSourceFormat } from './detect-source-format';
 import { PdfTextExtractor } from './text-extraction/pdf-text.extractor';
@@ -27,6 +31,8 @@ export class EditionUploadService {
     private readonly editionsService: EditionsService,
     private readonly plainTextExtractor: PlainTextExtractor,
     private readonly pdfTextExtractor: PdfTextExtractor,
+    @Inject(INDEXING_QUEUE)
+    private readonly indexingQueue: IndexingQueue,
   ) {}
 
   /** Validates and extracts the file, resolves the work, then creates the edition and library entry in one transaction. */
@@ -59,6 +65,9 @@ export class EditionUploadService {
       await manager.insert(LibraryEntry, { userId, editionId: edition.id });
       return edition.id;
     });
+
+    // After the commit, so the indexer can find the edition; the response does not wait.
+    this.indexingQueue.enqueue(editionId);
 
     return this.editionsService.findOne(userId, editionId);
   }

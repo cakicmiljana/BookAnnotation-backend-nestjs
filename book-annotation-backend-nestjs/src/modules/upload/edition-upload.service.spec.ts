@@ -7,6 +7,7 @@ import { Test } from '@nestjs/testing';
 import { DataSource, EntityManager } from 'typeorm';
 import { UploadEditionDto } from '../../dtos/editions/upload-edition.dto';
 import { EditionsService } from '../editions/editions.service';
+import { INDEXING_QUEUE } from '../search/indexing-queue.interface';
 import { WorksService } from '../works/works.service';
 import { EditionUploadService } from './edition-upload.service';
 import { PdfTextExtractor } from './text-extraction/pdf-text.extractor';
@@ -67,6 +68,7 @@ describe('EditionUploadService', () => {
         { provide: DataSource, useValue: dataSource },
         { provide: WorksService, useValue: worksService },
         { provide: EditionsService, useValue: editionsService },
+        { provide: INDEXING_QUEUE, useValue: { enqueue: jest.fn() } },
       ],
     }).compile();
     service = moduleRef.get(EditionUploadService);

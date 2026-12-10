@@ -4,6 +4,7 @@ import { MulterModule } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { EnvironmentVariables } from '../../config/env.validation';
 import { EditionsModule } from '../editions/editions.module';
+import { SearchModule } from '../search/search.module';
 import { WorksModule } from '../works/works.module';
 import { EditionUploadService } from './edition-upload.service';
 import { PdfTextExtractor } from './text-extraction/pdf-text.extractor';
@@ -22,6 +23,7 @@ import { UploadController } from './upload.controller';
     }),
     EditionsModule,
     WorksModule,
+    SearchModule,
   ],
   controllers: [UploadController],
   providers: [EditionUploadService, PlainTextExtractor, PdfTextExtractor],
