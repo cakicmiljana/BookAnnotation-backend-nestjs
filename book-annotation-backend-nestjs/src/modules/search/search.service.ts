@@ -1,4 +1,5 @@
 import { Injectable, NotImplementedException } from '@nestjs/common';
+import { splitIntoPassages } from '../../common/utils/split-into-passages';
 import {
   PassageResult,
   SearchResponse,
@@ -9,14 +10,7 @@ import { SearchScope } from '../../models/enums/search-scope.enum';
 import { EditionsService } from '../editions/editions.service';
 
 const PREVIEW_LENGTH = 360;
-// The frontend splits passages the same way.
-const BLANK_LINE = /\n\s*\n/g;
 const REGEX_SPECIAL_CHARACTERS = /[.*+?^${}()|[\]\\]/g;
-
-interface Passage {
-  start: number;
-  end: number;
-}
 
 @Injectable()
 export class SearchService {
@@ -39,7 +33,7 @@ export class SearchService {
   }
 
   private searchExact(content: string, query: SearchQueryDto): SearchResponse {
-    let passages = this.splitIntoPassages(content);
+    let passages = splitIntoPassages(content);
     if (query.scope === SearchScope.Opening) {
       passages = passages.slice(0, 1);
     }
@@ -73,24 +67,5 @@ export class SearchService {
     const escaped = searchText.replace(REGEX_SPECIAL_CHARACTERS, '\\$&');
     const pattern = new RegExp(escaped, 'gi');
     return Array.from(text.matchAll(pattern), (match) => match.index);
-  }
-
-  private splitIntoPassages(content: string): Passage[] {
-    const passages: Passage[] = [];
-    let start = 0;
-
-    for (const separator of content.matchAll(BLANK_LINE)) {
-      this.addPassage(passages, start, separator.index);
-      start = separator.index + separator[0].length;
-    }
-    this.addPassage(passages, start, content.length);
-
-    return passages;
-  }
-
-  private addPassage(passages: Passage[], start: number, end: number): void {
-    if (end > start) {
-      passages.push({ start, end });
-    }
   }
 }
