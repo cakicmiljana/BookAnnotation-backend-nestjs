@@ -1,8 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { DataSource } from 'typeorm';
 import { SearchQueryDto } from '../../dtos/search/search-query.dto';
 import { SearchMode } from '../../models/enums/search-mode.enum';
-import { SearchScope } from '../../models/enums/search-scope.enum';
 import { EditionsService } from '../editions/editions.service';
+import { EMBEDDING_PROVIDER } from '../embeddings/embedding-provider.interface';
 import { SearchService } from './search.service';
 
 // Passage 1 starts at 0, passage 2 at 30, passage 3 at 63.
@@ -15,8 +16,8 @@ const editionsService = {
   getContent: jest.fn(),
 };
 
-function exactQuery(q: string, scope = SearchScope.All): SearchQueryDto {
-  return { q, mode: SearchMode.Exact, scope, limit: 20 };
+function exactQuery(q: string): SearchQueryDto {
+  return { q, mode: SearchMode.Exact, limit: 20 };
 }
 
 describe('SearchService', () => {
@@ -30,6 +31,9 @@ describe('SearchService', () => {
       providers: [
         SearchService,
         { provide: EditionsService, useValue: editionsService },
+        // only used by semantic search, which these tests do not cover
+        { provide: DataSource, useValue: {} },
+        { provide: EMBEDDING_PROVIDER, useValue: {} },
       ],
     }).compile();
 
@@ -70,17 +74,6 @@ describe('SearchService', () => {
       expect(star.results.map((item) => item.matchStart)).toEqual([99]);
       // one dot ends each of the three sentences
       expect(dot.total).toBe(3);
-    });
-
-    it('searches only the first passage with the opening scope', async () => {
-      const result = await service.search(
-        7,
-        1,
-        exactQuery('gatsby', SearchScope.Opening),
-      );
-
-      expect(result.total).toBe(1);
-      expect(result.results[0]).toMatchObject({ offset: 0, matchStart: 21 });
     });
   });
 });

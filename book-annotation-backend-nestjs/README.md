@@ -135,6 +135,9 @@ a choice open:
 - **Search and AI analysis are not part of this version.** Exact search, semantic
   search and the analysis endpoints (`GET /editions/:id/search`, `POST /analysis`,
   `POST /analysis/follow-up`) are left for a later version.
+- **No `scope` parameter in search.** The spec's `scope=opening` (search only the
+  first passage) is left out of `GET /editions/:id/search`, because no screen in the
+  frontend uses it. Both modes always search the whole edition.
 - **No rate limiting.** Login, register and upload are not throttled.
 - **No custom error format.** Errors use NestJS's default body,
   `{ statusCode, message, error }`. For validation errors `message` is a list of

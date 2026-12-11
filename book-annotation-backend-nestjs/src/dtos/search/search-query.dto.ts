@@ -9,7 +9,6 @@ import {
   Min,
 } from 'class-validator';
 import { SearchMode } from '../../models/enums/search-mode.enum';
-import { SearchScope } from '../../models/enums/search-scope.enum';
 
 export class SearchQueryDto {
   // not trimmed: the search is literal, so spaces are part of the query
@@ -20,10 +19,6 @@ export class SearchQueryDto {
   @IsOptional()
   @IsEnum(SearchMode)
   mode: SearchMode = SearchMode.Exact;
-
-  @IsOptional()
-  @IsEnum(SearchScope)
-  scope: SearchScope = SearchScope.All;
 
   @IsOptional()
   @Type(() => Number)
