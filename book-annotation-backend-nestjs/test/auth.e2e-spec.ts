@@ -6,6 +6,7 @@ import { App } from 'supertest/types';
 import { DataSource } from 'typeorm';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
+import { UserThrottlerGuard } from '../src/common/guards/user-throttler.guard';
 import { User } from '../src/models/user';
 
 // Uses the seeded user (npm run seed) and one temporary user, which is
@@ -17,9 +18,13 @@ describe('Auth (e2e)', () => {
   const temporaryEmail = `${temporaryUsername}@example.com`;
 
   beforeAll(async () => {
+    // This suite logs in more often than the login rate limit allows.
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideGuard(UserThrottlerGuard)
+      .useValue({ canActivate: () => true })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     configureApp(app);

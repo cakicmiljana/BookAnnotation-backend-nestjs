@@ -8,9 +8,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Public } from '../../common/decorators/public.decorator';
 import { LocalAuthGuard } from '../../common/guards/local-auth.guard';
+import { UserThrottlerGuard } from '../../common/guards/user-throttler.guard';
+import { AUTH_RATE_LIMIT } from '../../common/rate-limits';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { LoginDto } from '../../dtos/auth/login.dto';
 import { LoginResponse } from '../../dtos/auth/login.response';
@@ -27,7 +30,9 @@ export class AuthController {
   ) {}
 
   @Public()
-  @UseGuards(LocalAuthGuard)
+  // The throttler runs first, so even wrong passwords are counted.
+  @UseGuards(UserThrottlerGuard, LocalAuthGuard)
+  @Throttle(AUTH_RATE_LIMIT)
   @HttpCode(HttpStatus.OK)
   @ApiBody({ type: LoginDto })
   @Post('login')
@@ -36,6 +41,8 @@ export class AuthController {
   }
 
   @Public()
+  @UseGuards(UserThrottlerGuard)
+  @Throttle(AUTH_RATE_LIMIT)
   @Post('register')
   register(@Body() dto: RegisterDto): Promise<LoginResponse> {
     return this.authService.register(dto);

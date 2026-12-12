@@ -132,13 +132,16 @@ See Swagger for request and response shapes.
 Places where this backend differs from the implementation spec, or where the spec left
 a choice open:
 
-- **Search and AI analysis are not part of this version.** Exact search, semantic
-  search and the analysis endpoints (`GET /editions/:id/search`, `POST /analysis`,
-  `POST /analysis/follow-up`) are left for a later version.
+- **AI analysis is not built yet.** Exact and semantic search
+  (`GET /editions/:id/search`) are available; the analysis endpoints
+  (`POST /analysis`, `POST /analysis/follow-up`) come in a later step.
 - **No `scope` parameter in search.** The spec's `scope=opening` (search only the
   first passage) is left out of `GET /editions/:id/search`, because no screen in the
   frontend uses it. Both modes always search the whole edition.
-- **No rate limiting.** Login, register and upload are not throttled.
+- **Rate limits** (`@nestjs/throttler`, counted in memory, per minute): login and
+  register 5 per IP address; upload 10 per user; semantic search 30 per user
+  (exact search is not limited, because only semantic search calls the embedding
+  provider). Over the limit the API answers `429`.
 - **No custom error format.** Errors use NestJS's default body,
   `{ statusCode, message, error }`. For validation errors `message` is a list of
   problems instead of one string.

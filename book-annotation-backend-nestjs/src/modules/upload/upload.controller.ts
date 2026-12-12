@@ -3,11 +3,15 @@ import {
   Controller,
   Post,
   UploadedFile,
+  UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiBody, ApiConsumes } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { UserThrottlerGuard } from '../../common/guards/user-throttler.guard';
+import { UPLOAD_RATE_LIMIT } from '../../common/rate-limits';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
 import { EditionResponse } from '../../dtos/editions/edition.response';
 import { UploadEditionDto } from '../../dtos/editions/upload-edition.dto';
@@ -21,6 +25,8 @@ export class UploadController {
   constructor(private readonly editionUploadService: EditionUploadService) {}
 
   @Post()
+  @UseGuards(UserThrottlerGuard)
+  @Throttle(UPLOAD_RATE_LIMIT)
   @UseInterceptors(FileInterceptor('file'))
   @ApiConsumes('multipart/form-data')
   @ApiBody({
