@@ -49,9 +49,9 @@ npm run migration:run
 npm run seed
 ```
 
-The seed creates three catalogue books (public-domain excerpts from Project Gutenberg,
+The seed creates thirteen catalogue books (public-domain excerpts from Project Gutenberg,
 see `src/database/seeds/texts/README.md`) and one user, **`miljana`**, whose password
-is `SEED_USER_PASSWORD`. The user gets a private uploaded copy of one book, library
+is `SEED_USER_PASSWORD`. The user gets two private uploads, library
 entries, annotations, notes, bookmarks and preferences. Running the seed again resets
 that user's data to the same state.
 
