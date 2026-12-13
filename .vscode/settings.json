@@ -1,0 +1,4 @@
+{
+  "typescript.tsdk": "book-annotation-backend-nestjs/node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
+}
