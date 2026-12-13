@@ -28,7 +28,7 @@ export class BookmarksController {
   ): Promise<BookmarkResponse[]> {
     return this.bookmarksService.getForEdition(user.id, editionId);
   }
-x
+
   @Post('editions/:editionId/bookmarks')
   create(
     @CurrentUser() user: AuthenticatedUser,

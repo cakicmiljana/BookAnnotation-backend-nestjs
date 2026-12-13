@@ -46,7 +46,7 @@ export class Annotation {
     type: 'enum',
     enum: AnnotationColor,
     enumName: 'annotation_color',
-    default: AnnotationColor.Ochre,
+    default: AnnotationColor.Yellow,
   })
   color: AnnotationColor;
 

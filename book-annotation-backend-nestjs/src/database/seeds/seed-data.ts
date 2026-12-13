@@ -427,7 +427,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'gatsby',
     quote: 'Whenever you feel like criticizing anyone',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Quote,
     comment: 'The father’s advice frames Nick as a “reserved” judge of others.',
     createdAt: '2026-02-01T12:00:00Z',
@@ -435,7 +435,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'gatsby',
     quote: 'Reserving judgements is a matter of infinite hope.',
-    color: AnnotationColor.Sage,
+    color: AnnotationColor.Green,
     tag: AnnotationTag.Analysis,
     comment: 'Is Nick as non-judgemental as he claims?',
     createdAt: '2026-02-01T12:10:00Z',
@@ -443,7 +443,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'gatsby',
     quote: 'a beautiful little fool',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Criticism,
     comment: 'Daisy’s bitter view of what the world rewards in women.',
     createdAt: '2026-02-01T12:20:00Z',
@@ -459,7 +459,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'gatsby',
     quote: 'This is a valley of ashes',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Motif,
     comment: '',
     createdAt: '2026-02-02T09:00:00Z',
@@ -475,7 +475,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'gatsby',
     quote: 'a beautiful little fool',
-    color: AnnotationColor.Sage,
+    color: AnnotationColor.Green,
     tag: AnnotationTag.Important,
     comment: 'Deleted annotation: must never appear in any response.',
     createdAt: '2026-02-02T09:30:00Z',
@@ -484,7 +484,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'crime',
     quote: 'On an exceptionally hot evening early in July',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Motif,
     comment: 'The heat as the oppressive atmosphere of the whole novel.',
     createdAt: '2026-02-03T18:00:00Z',
@@ -493,7 +493,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'crime',
     quote:
       'I want to attempt a thing like that and am frightened by these trifles',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Analysis,
     comment: 'The murder is framed as philosophical experiment.',
     createdAt: '2026-02-03T18:20:00Z',
@@ -501,7 +501,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'crime',
     quote: 'poverty is not a vice',
-    color: AnnotationColor.Sage,
+    color: AnnotationColor.Green,
     tag: AnnotationTag.Quote,
     comment: 'Marmeladov’s confession in the tavern.',
     createdAt: '2026-02-04T20:00:00Z',
@@ -517,7 +517,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'dorian',
     quote: 'All art is quite useless.',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Important,
     comment: 'The provocation the whole preface builds towards.',
     createdAt: '2026-11-12T17:00:00Z',
@@ -526,7 +526,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'dorianUpload',
     quote:
       'every portrait that is painted with feeling is a portrait of the artist, not of the sitter',
-    color: AnnotationColor.Sage,
+    color: AnnotationColor.Green,
     tag: AnnotationTag.Definition,
     comment: 'Basil’s theory of art, and the reason he will not exhibit it.',
     createdAt: '2026-11-12T18:00:00Z',
@@ -534,7 +534,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'dorianUpload',
     quote: 'The only way to get rid of a temptation is to yield to it.',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Quote,
     comment: '',
     createdAt: '2026-11-12T18:05:00Z',
@@ -543,7 +543,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'pride',
     quote:
       'It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Quote,
     comment: 'Ironic from the first line: it is the families who want the man.',
     createdAt: '2026-09-05T19:00:00Z',
@@ -551,7 +551,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'pride',
     quote: 'You mistake me, my dear. I have a high respect for your nerves.',
-    color: AnnotationColor.Sage,
+    color: AnnotationColor.Green,
     tag: AnnotationTag.Analysis,
     comment: 'Mr. Bennet’s dry humour, always at his wife’s expense.',
     createdAt: '2026-09-05T19:10:00Z',
@@ -559,7 +559,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'pride',
     quote: 'She is tolerable; but not handsome enough to tempt me',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Important,
     comment: 'The insult that starts everything between Elizabeth and Darcy.',
     createdAt: '2026-09-07T20:00:00Z',
@@ -576,7 +576,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'pride',
     quote: 'Happiness in marriage is entirely a matter of chance.',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Criticism,
     comment: 'Charlotte’s pragmatism. Does the novel agree with her?',
     createdAt: '2026-12-12T21:00:00Z',
@@ -584,7 +584,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'pride',
     quote: 'a pair of fine eyes in the face of a pretty woman',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Motif,
     comment: 'Darcy’s “fine eyes”: the motif comes back several times.',
     createdAt: '2026-12-12T21:05:00Z',
@@ -593,7 +593,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'anna',
     quote:
       'Happy families are all alike; every unhappy family is unhappy in its own way.',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Quote,
     comment: 'One of the most famous openings in literature.',
     createdAt: '2026-10-01T18:00:00Z',
@@ -601,7 +601,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'anna',
     quote: 'Everything was in confusion in the Oblonskys’ house.',
-    color: AnnotationColor.Sage,
+    color: AnnotationColor.Green,
     tag: null,
     comment: '',
     createdAt: '2026-10-01T18:05:00Z',
@@ -610,7 +610,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'anna',
     quote:
       'The liberal party said that marriage is an institution quite out of date',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Criticism,
     comment:
       'Stiva picks his politics to suit his habits, not his convictions.',
@@ -627,7 +627,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'moby',
     quote: 'Call me Ishmael.',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Quote,
     comment: 'Not “my name is” — the narrator chooses what we call him.',
     createdAt: '2026-10-20T16:30:00Z',
@@ -643,7 +643,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'moby',
     quote: 'meditation and water are wedded for ever',
-    color: AnnotationColor.Sage,
+    color: AnnotationColor.Green,
     tag: AnnotationTag.Motif,
     comment: 'Water as a mirror for the mind. Watch for this later.',
     createdAt: '2026-10-21T20:00:00Z',
@@ -651,7 +651,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'moby',
     quote: 'Better sleep with a sober cannibal than a drunken Christian.',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Question,
     comment: 'How far does Ishmael’s open-mindedness really go?',
     createdAt: '2026-12-06T16:00:00Z',
@@ -660,7 +660,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'frankenstein',
     quote:
       'I desire the company of a man who could sympathise with me, whose eyes would reply to mine.',
-    color: AnnotationColor.Sage,
+    color: AnnotationColor.Green,
     tag: AnnotationTag.Motif,
     comment: 'Walton’s loneliness mirrors both Victor and the creature.',
     createdAt: '2026-11-20T21:00:00Z',
@@ -668,7 +668,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
   {
     edition: 'frankenstein',
     quote: 'It was the secrets of heaven and earth that I desired to learn',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Important,
     comment: 'Victor’s ambition stated plainly.',
     createdAt: '2026-11-30T21:30:00Z',
@@ -685,7 +685,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'frankenstein',
     quote:
       'Destiny was too potent, and her immutable laws had decreed my utter and terrible destruction.',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Analysis,
     comment: 'Victor blames destiny. Is it fate or his own choices?',
     createdAt: '2026-11-30T22:00:00Z',
@@ -694,7 +694,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'metamorphosisUpload',
     quote:
       'One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin.',
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     tag: AnnotationTag.Quote,
     comment: 'The impossible event is told as plain fact.',
     createdAt: '2026-12-01T19:30:00Z',
@@ -703,7 +703,7 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     edition: 'metamorphosisUpload',
     quote:
       'His boss would certainly come round with the doctor from the medical insurance company',
-    color: AnnotationColor.Rose,
+    color: AnnotationColor.Red,
     tag: AnnotationTag.Criticism,
     comment: 'His first worry is work, not his body.',
     createdAt: '2026-12-01T19:40:00Z',

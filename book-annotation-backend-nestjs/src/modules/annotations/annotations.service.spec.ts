@@ -37,7 +37,7 @@ function createStoredAnnotation(): Annotation {
     endOffset: 20,
     comment: '',
     tag: null,
-    color: AnnotationColor.Ochre,
+    color: AnnotationColor.Yellow,
     createdAt: new Date('2026-11-24T09:00:00.000Z'),
     updatedAt: new Date('2026-11-24T09:00:00.000Z'),
     deletedAt: null,
