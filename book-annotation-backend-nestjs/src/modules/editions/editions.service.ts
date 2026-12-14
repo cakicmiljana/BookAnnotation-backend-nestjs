@@ -86,6 +86,34 @@ export class EditionsService {
       .getCount();
   }
 
+  // Used by WorksService for the editionCount of every work on a page.
+  async countAccessibleByWorks(
+    userId: number,
+    workIds: number[],
+  ): Promise<Map<number, number>> {
+    const counts = new Map<number, number>();
+    if (workIds.length === 0) {
+      return counts;
+    }
+
+    const rows = await this.accessibleToUser(userId)
+      .select('edition.workId', 'workId')
+      .addSelect('COUNT(edition.id)', 'count')
+      .andWhere('edition.workId IN (:...workIds)', { workIds })
+      .groupBy('edition.workId')
+      .getRawMany<{ workId: number; count: string }>();
+
+    for (const row of rows) {
+      counts.set(Number(row.workId), Number(row.count));
+    }
+    return counts;
+  }
+
+  // Subquery with the ids of works that have at least one edition the user can access.
+  accessibleWorkIdsQuery(userId: number): SelectQueryBuilder<Edition> {
+    return this.accessibleToUser(userId).select('edition.workId');
+  }
+
   async findAccessibleEdition(
     editionId: number,
     userId: number,
