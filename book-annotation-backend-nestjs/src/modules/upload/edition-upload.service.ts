@@ -16,7 +16,6 @@ import {
   TextExtractor,
 } from './text-extraction/text-extractor.interface';
 
-// Shorter texts are almost always a scanned PDF or an empty file.
 const MIN_TEXT_LENGTH = 100;
 
 @Injectable()
@@ -29,7 +28,6 @@ export class EditionUploadService {
     private readonly pdfTextExtractor: PdfTextExtractor,
   ) {}
 
-  /** Validates and extracts the file, resolves the work, then creates the edition and library entry in one transaction. */
   async upload(
     userId: number,
     file: Express.Multer.File | undefined,
@@ -41,12 +39,10 @@ export class EditionUploadService {
     const sourceFormat = detectSourceFormat(file);
     const extracted = await this.extractText(file, sourceFormat);
 
-    // An existing work must be one the user can see (404 otherwise).
     if (dto.workId !== undefined) {
       await this.worksService.findOne(userId, dto.workId);
     }
 
-    // Everything inside is saved together, or not at all.
     const editionId = await this.dataSource.transaction(async (manager) => {
       const workId = await this.resolveWorkId(manager, dto);
       const edition = await this.createEdition(manager, {
@@ -91,7 +87,7 @@ export class EditionUploadService {
     if (dto.workId !== undefined) {
       return dto.workId;
     }
-    // UploadEditionDto requires title and author when workId is missing.
+    // title and author are required when workId is missing
     const work = await this.worksService.findOrCreate(manager, {
       title: dto.title!,
       author: dto.author!,

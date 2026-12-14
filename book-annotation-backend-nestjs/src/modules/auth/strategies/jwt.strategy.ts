@@ -21,8 +21,6 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     });
   }
 
-  // Called after the tokens signature and expiry were checked.
-  // A deleted user is not found, so their old tokens stop working.
   async validate(payload: JwtPayload): Promise<AuthenticatedUser> {
     const user = await this.usersService.findById(payload.sub);
     if (!user) {

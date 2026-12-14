@@ -72,10 +72,6 @@ export class WorksService {
     return toWorkResponse(work, editionCount);
   }
 
-  /**
-   * Finds a work by title + author (ignoring letter case), or creates it.
-   * Takes the upload's transaction manager, so a new work is rolled back if the upload fails.
-   */
   async findOrCreate(
     manager: EntityManager,
     details: NewWorkDetails,

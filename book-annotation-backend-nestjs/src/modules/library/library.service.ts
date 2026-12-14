@@ -15,7 +15,6 @@ export class LibraryService {
     private readonly editionsService: EditionsService,
   ) {}
 
-  // first item is the one shown "On your reading desk"
   async getAll(userId: number): Promise<GetLibraryItemResponse[]> {
     const entries = await this.libraryRepository
       .createQueryBuilder('entry')
@@ -40,13 +39,10 @@ export class LibraryService {
     return toLibraryItemResponse(saved, userId);
   }
 
-  // Removes only the library entry; the user's annotations and notes stay.
   async remove(userId: number, editionId: number): Promise<void> {
     await this.libraryRepository.delete({ userId, editionId });
   }
 
-  // Called by the reader on open and when the reading location changes.
-  // Creates the entry if the edition is not in the library yet.
   async updatePosition(
     userId: number,
     editionId: number,
@@ -70,7 +66,6 @@ export class LibraryService {
     return toLibraryItemResponse(saved, userId);
   }
 
-  // returns the existing entry, or creates a new one
   private async findOrPrepareEntry(
     userId: number,
     edition: Edition,

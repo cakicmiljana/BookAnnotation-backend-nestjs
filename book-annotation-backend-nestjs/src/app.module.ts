@@ -41,7 +41,6 @@ import { WorksModule } from './modules/works/works.module';
   controllers: [AppController],
   providers: [
     AppService,
-    // Every route needs a valid token unless it is marked with @Public().
     { provide: APP_GUARD, useClass: JwtAuthGuard },
   ],
 })

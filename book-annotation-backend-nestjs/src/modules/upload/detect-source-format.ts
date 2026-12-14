@@ -4,10 +4,6 @@ import { SourceFormat } from '../../models/enums/source-format.enum';
 
 const PDF_MAGIC_BYTES = '%PDF-';
 
-/**
- * Decides whether the upload is a PDF or a plain text file.
- * The extension, the MIME type and the file's first bytes must all agree, otherwise 415.
- */
 export function detectSourceFormat(file: Express.Multer.File): SourceFormat {
   const extension = extname(file.originalname).toLowerCase();
   const looksLikePdf = startsWithPdfMagicBytes(file.buffer);

@@ -45,7 +45,6 @@ export class EditionsService {
     return toEditionResponse(edition, userId);
   }
 
-  // The only place that returns the full text.
   async getContent(
     userId: number,
     editionId: number,
@@ -61,8 +60,6 @@ export class EditionsService {
     };
   }
 
-  // The book details "Editions" tab. A work with no edition the user can see
-  // gives the same 404 as a missing work.
   async findAccessibleByWork(
     userId: number,
     workId: number,
@@ -79,14 +76,12 @@ export class EditionsService {
     return editions.map((edition) => toEditionResponse(edition, userId));
   }
 
-  // Used by WorksService for the work's editionCount.
   countAccessibleByWork(userId: number, workId: number): Promise<number> {
     return this.accessibleToUser(userId)
       .andWhere('edition.workId = :workId', { workId })
       .getCount();
   }
 
-  // Used by WorksService for the editionCount of every work on a page.
   async countAccessibleByWorks(
     userId: number,
     workIds: number[],
@@ -109,7 +104,7 @@ export class EditionsService {
     return counts;
   }
 
-  // Subquery with the ids of works that have at least one edition the user can access.
+  // ids of works that have at least one edition the user can access
   accessibleWorkIdsQuery(userId: number): SelectQueryBuilder<Edition> {
     return this.accessibleToUser(userId).select('edition.workId');
   }
@@ -142,7 +137,7 @@ export class EditionsService {
       .addOrderBy('edition.id', 'ASC');
   }
 
-  // content has `select: false` on the entity, so it is loaded only on request.
+  // content is loaded only on request
   private async loadContent(editionId: number): Promise<string> {
     const edition = await this.editionsRepository.findOneOrFail({
       where: { id: editionId },
@@ -151,7 +146,6 @@ export class EditionsService {
     return edition.content;
   }
 
-  // shared catalogue (no uploader) + user's own uploads
   private accessibleToUser(userId: number): SelectQueryBuilder<Edition> {
     return this.editionsRepository
       .createQueryBuilder('edition')

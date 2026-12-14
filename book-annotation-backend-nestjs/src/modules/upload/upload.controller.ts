@@ -13,8 +13,6 @@ import { EditionResponse } from '../../dtos/editions/edition.response';
 import { UploadEditionDto } from '../../dtos/editions/upload-edition.dto';
 import { EditionUploadService } from './edition-upload.service';
 
-// POST /api/editions lives in its own module, because uploading needs both
-// EditionsService and WorksService (and WorksModule already uses EditionsModule).
 @ApiBearerAuth()
 @Controller('editions')
 export class UploadController {
