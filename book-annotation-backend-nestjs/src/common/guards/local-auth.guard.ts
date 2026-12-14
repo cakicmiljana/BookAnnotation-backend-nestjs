@@ -2,7 +2,7 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import type { AuthenticatedUser } from '../types/authenticated-user';
 
-// Runs LocalStrategy on POST /auth/login.
+// Runs local strategy on /auth/login
 @Injectable()
 export class LocalAuthGuard extends AuthGuard('local') {
   handleRequest<TUser = AuthenticatedUser>(

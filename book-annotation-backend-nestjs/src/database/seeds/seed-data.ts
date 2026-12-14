@@ -21,7 +21,15 @@ export type EditionKey =
   | 'wuthering'
   | 'dracula'
   | 'quixote'
-  | 'huckFinn';
+  | 'huckFinn'
+  | 'crimeRu'
+  | 'crimeSr'
+  | 'annaRu'
+  | 'dorianFr'
+  | 'dorianDe'
+  | 'frankensteinFr'
+  | 'prideIt'
+  | 'metamorphosisDe';
 
 export interface SeedWork {
   title: string;
@@ -370,6 +378,86 @@ export const SEED_EDITIONS: SeedEdition[] = [
     sourceFormat: SourceFormat.Txt,
     uploadedBySeedUser: false,
   },
+  {
+    key: 'crimeRu',
+    work: CRIME_AND_PUNISHMENT,
+    language: 'Russian',
+    textFile: 'crime-and-punishment-ru.txt',
+    pages: null,
+    pageSize: 1500,
+    sourceFormat: SourceFormat.Txt,
+    uploadedBySeedUser: false,
+  },
+  {
+    key: 'crimeSr',
+    work: CRIME_AND_PUNISHMENT,
+    language: 'Serbian',
+    textFile: 'crime-and-punishment-sr.txt',
+    pages: null,
+    pageSize: 1500,
+    sourceFormat: SourceFormat.Txt,
+    uploadedBySeedUser: false,
+  },
+  {
+    key: 'annaRu',
+    work: ANNA_KARENINA,
+    language: 'Russian',
+    textFile: 'anna-karenina-ru.txt',
+    pages: null,
+    pageSize: 1500,
+    sourceFormat: SourceFormat.Txt,
+    uploadedBySeedUser: false,
+  },
+  {
+    key: 'dorianFr',
+    work: DORIAN_GRAY,
+    language: 'French',
+    textFile: 'the-picture-of-dorian-gray-fr.txt',
+    pages: null,
+    pageSize: 1500,
+    sourceFormat: SourceFormat.Txt,
+    uploadedBySeedUser: false,
+  },
+  {
+    key: 'dorianDe',
+    work: DORIAN_GRAY,
+    language: 'German',
+    textFile: 'the-picture-of-dorian-gray-de.txt',
+    pages: null,
+    pageSize: 1500,
+    sourceFormat: SourceFormat.Txt,
+    uploadedBySeedUser: false,
+  },
+  {
+    key: 'frankensteinFr',
+    work: FRANKENSTEIN,
+    language: 'French',
+    textFile: 'frankenstein-fr.txt',
+    pages: null,
+    pageSize: 1500,
+    sourceFormat: SourceFormat.Txt,
+    uploadedBySeedUser: false,
+  },
+  {
+    key: 'prideIt',
+    work: PRIDE_AND_PREJUDICE,
+    language: 'Italian',
+    textFile: 'pride-and-prejudice-it.txt',
+    pages: null,
+    pageSize: 1500,
+    sourceFormat: SourceFormat.Txt,
+    uploadedBySeedUser: false,
+  },
+  {
+    key: 'metamorphosisDe',
+    work: THE_METAMORPHOSIS,
+    language: 'German',
+    textFile: 'the-metamorphosis-de.txt',
+    pages: null,
+    pageSize: 1500,
+    sourceFormat: SourceFormat.Txt,
+    uploadedBySeedUser: false,
+  },
 ];
 
 export const SEED_LIBRARY: SeedLibraryEntry[] = [
@@ -420,6 +508,24 @@ export const SEED_LIBRARY: SeedLibraryEntry[] = [
     addedAt: '2026-12-01T19:00:00Z',
     lastOpenedAt: '2026-12-02T21:00:00Z',
     lastPage: 12,
+  },
+  {
+    edition: 'crimeSr',
+    addedAt: '2026-12-03T18:00:00Z',
+    lastOpenedAt: '2026-12-13T20:30:00Z',
+    lastPage: 8,
+  },
+  {
+    edition: 'annaRu',
+    addedAt: '2026-12-05T17:00:00Z',
+    lastOpenedAt: '2026-12-11T19:00:00Z',
+    lastPage: 1,
+  },
+  {
+    edition: 'dorianFr',
+    addedAt: '2026-12-08T18:30:00Z',
+    lastOpenedAt: '2026-12-08T19:15:00Z',
+    lastPage: 0,
   },
 ];
 
@@ -716,6 +822,63 @@ export const SEED_ANNOTATIONS: SeedAnnotation[] = [
     comment: '',
     createdAt: '2026-12-02T20:30:00Z',
   },
+  {
+    edition: 'crimeSr',
+    quote: 'Почетком јула, у веома топло време',
+    color: AnnotationColor.Yellow,
+    tag: AnnotationTag.Motif,
+    comment: 'Vrućina od prve rečenice, kao i u engleskom izdanju.',
+    createdAt: '2026-12-03T18:30:00Z',
+  },
+  {
+    edition: 'crimeSr',
+    quote: 'Ситнице, ситнице су главне ствари!',
+    color: AnnotationColor.Red,
+    tag: AnnotationTag.Analysis,
+    comment: 'Raskoljnikov planira do najsitnijih detalja.',
+    createdAt: '2026-12-03T18:45:00Z',
+  },
+  {
+    edition: 'crimeSr',
+    quote: 'сиромаштво није порок, — то је непобитна истина',
+    color: AnnotationColor.Green,
+    tag: AnnotationTag.Quote,
+    comment: 'Uporedi sa engleskim: “poverty is not a vice”.',
+    createdAt: '2026-12-13T20:15:00Z',
+  },
+  {
+    edition: 'annaRu',
+    quote:
+      'Все счастливые семьи похожи друг на друга, каждая несчастливая семья несчастлива по-своему.',
+    color: AnnotationColor.Yellow,
+    tag: AnnotationTag.Quote,
+    comment: 'The original opening line. Compare with Garnett’s translation.',
+    createdAt: '2026-12-05T17:30:00Z',
+  },
+  {
+    edition: 'annaRu',
+    quote: 'Все смешалось в доме Облонских.',
+    color: AnnotationColor.Blue,
+    tag: AnnotationTag.Definition,
+    comment: '“смешалось” = mixed up; Garnett has “in confusion”.',
+    createdAt: '2026-12-11T19:00:00Z',
+  },
+  {
+    edition: 'dorianFr',
+    quote: "L'Art est tout à fait inutile.",
+    color: AnnotationColor.Yellow,
+    tag: AnnotationTag.Important,
+    comment: 'Same line as the English preface: “All art is quite useless.”',
+    createdAt: '2026-12-08T18:45:00Z',
+  },
+  {
+    edition: 'dorianFr',
+    quote: "Le seul moyen de se débarrasser d'une tentation est d'y céder.",
+    color: AnnotationColor.Red,
+    tag: AnnotationTag.Quote,
+    comment: '',
+    createdAt: '2026-12-08T19:10:00Z',
+  },
 ];
 
 export const SEED_NOTES: SeedNote[] = [
@@ -783,6 +946,16 @@ export const SEED_NOTES: SeedNote[] = [
     createdAt: '2026-12-02T21:00:00Z',
     updatedAt: '2026-12-02T21:00:00Z',
   },
+  {
+    edition: 'crimeSr',
+    content: [
+      'Prevod Jefte Ugričića iz 1899, objavljivan u nastavcima u „Policijskom glasniku”.',
+      '',
+      'Čitam paralelno sa engleskim izdanjem i beležim gde se prevodi razlikuju.',
+    ].join('\n'),
+    createdAt: '2026-12-03T19:00:00Z',
+    updatedAt: '2026-12-13T20:30:00Z',
+  },
 ];
 
 export const SEED_BOOKMARKS: SeedBookmark[] = [
@@ -830,5 +1003,10 @@ export const SEED_BOOKMARKS: SeedBookmark[] = [
     edition: 'frankenstein',
     page: 18,
     createdAt: '2026-11-30T22:00:00Z',
+  },
+  {
+    edition: 'crimeSr',
+    page: 8,
+    createdAt: '2026-12-13T20:30:00Z',
   },
 ];

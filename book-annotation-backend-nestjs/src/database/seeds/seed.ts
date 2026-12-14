@@ -93,7 +93,12 @@ async function upsertEditions(
     const work = await upsertWork(manager, seedEdition.work);
     const uploadedByUserId = seedEdition.uploadedBySeedUser ? userId : null;
     const edition =
-      (await findEditionWithContent(manager, work.id, uploadedByUserId)) ??
+      (await findEditionWithContent(
+        manager,
+        work.id,
+        seedEdition.language,
+        uploadedByUserId,
+      )) ??
       (await createEdition(manager, seedEdition, work.id, uploadedByUserId));
     editions.set(seedEdition.key, edition);
   }
@@ -116,13 +121,18 @@ async function upsertWork(
 async function findEditionWithContent(
   manager: EntityManager,
   workId: number,
+  language: string,
   uploadedByUserId: number | null,
 ): Promise<SeededEdition | null> {
   const edition = await manager
     .getRepository(Edition)
     .createQueryBuilder('edition')
     .addSelect('edition.content')
-    .where({ workId, uploadedByUserId: uploadedByUserId ?? IsNull() })
+    .where({
+      workId,
+      language,
+      uploadedByUserId: uploadedByUserId ?? IsNull(),
+    })
     .getOne();
   return edition;
 }

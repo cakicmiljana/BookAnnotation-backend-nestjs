@@ -19,11 +19,27 @@ Excerpts of public-domain books from Project Gutenberg, used only by `npm run se
 | `don-quixote.txt` | Miguel de Cervantes, *Don Quixote*, translated by John Ormsby, Gutenberg eBook #996 | Part I, chapters I–V |
 | `huckleberry-finn.txt` | Mark Twain, *Adventures of Huckleberry Finn* (1884), Gutenberg eBook #76 | Chapters I–VI |
 
+Translations and originals (extra editions of the works above):
+
+| File | Source | Excerpt |
+| --- | --- | --- |
+| `crime-and-punishment-ru.txt` | Достоевский, *Преступление и наказание* (Russian original), ru.wikisource.org | Part I, chapters I–II |
+| `crime-and-punishment-sr.txt` | Достојевски, *Злочин и казна*, translated by Јефта Угричић (1899), sr.wikisource.org | Part I, chapters I–II |
+| `anna-karenina-ru.txt` | Толстой, *Анна Каренина* (Russian original), ru.wikisource.org | Part I, chapters I–VI |
+| `the-picture-of-dorian-gray-fr.txt` | Wilde, *Le portrait de Dorian Gray*, translated by Albert Savine, Gutenberg eBook #14192 | Preface, chapters I–II |
+| `the-picture-of-dorian-gray-de.txt` | Wilde, *Das Bildnis des Dorian Gray*, translated by Richard Zoozmann, Gutenberg eBook #44238 | Preface, chapters 1–2 |
+| `frankenstein-fr.txt` | Shelley, *Frankenstein, ou le Prométhée moderne*, translated by Jules Saladin, Gutenberg eBook #62404 | Letters I–IV, chapters I–II |
+| `pride-and-prejudice-it.txt` | Austen, *Orgoglio e pregiudizio*, translated by Itala Castellini and Natalia Rosi (1945), it.wikisource.org | Chapters 1–7 |
+| `the-metamorphosis-de.txt` | Kafka, *Die Verwandlung* (German original), Gutenberg eBook #22367 | Part I |
+
+Wikisource texts were taken from the rendered chapter pages: paragraph text only, without
+footnotes, navigation or the source notes at the end of each page.
+
 Preparation: the text between Gutenberg's `*** START` / `*** END` markers was cut at
 chapter boundaries, hard-wrapped lines were joined into one line per paragraph
 (paragraphs are separated by a blank line), and `_italic_` markers were removed
-(and, in *Madame Bovary*, the `[1]` footnote markers; in *Don Quixote*, the image
-placeholder lines).
+(and, in *Madame Bovary* and the French *Frankenstein*, the footnotes and their markers;
+in *Don Quixote*, the image placeholder lines).
 
 Do not edit these files after seeding: stored editions are immutable, and
 annotation offsets point into their text.
