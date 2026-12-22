@@ -2,9 +2,10 @@ import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../common/types/authenticated-user';
-import { GetEditionQueryDto } from '../../dtos/editions/get-edition-query.dto';
 import { EditionResponse } from '../../dtos/editions/edition.response';
 import { GetWorkResponse } from '../../dtos/works/get-work.response';
+import { GetWorksQueryDto } from '../../dtos/works/get-works-query.dto';
+import { WorksPageResponse } from '../../dtos/works/works-page.response';
 import { EditionsService } from '../editions/editions.service';
 import { WorksService } from './works.service';
 
@@ -17,11 +18,11 @@ export class WorksController {
   ) {}
 
   @Get()
-  getAll(
+  getPage(
     @CurrentUser() user: AuthenticatedUser,
-    @Query() query: GetEditionQueryDto,
-  ): Promise<GetWorkResponse[]> {
-    return this.worksService.findAllAccessible(user.id, query);
+    @Query() query: GetWorksQueryDto,
+  ): Promise<WorksPageResponse> {
+    return this.worksService.findPage(user.id, query);
   }
 
   @Get(':workId')

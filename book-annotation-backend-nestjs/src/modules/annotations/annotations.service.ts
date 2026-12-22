@@ -65,8 +65,6 @@ export class AnnotationsService {
     return toAnnotationResponse(saved);
   }
 
-  // when only one offset is sent, the check uses
-  // the new value together with the stored other one.
   async update(userId: number, annotationId: number,
     dto: UpdateAnnotationDto,
   ): Promise<AnnotationResponse> {
@@ -86,7 +84,7 @@ export class AnnotationsService {
     await this.annotationsRepository.softDelete({ id: annotation.id });
   }
 
-  // `q` searches the comment and the book's title and author.
+  // 'q' searches the comment, title and author.
   async getForNotebook(userId: number, query: GetNotebookAnnotationsQueryDto
   ): Promise<NotebookAnnotationResponse[]> {
     const annotationsQuery = this.annotationsRepository

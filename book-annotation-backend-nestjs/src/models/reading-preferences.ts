@@ -29,7 +29,6 @@ export class ReadingPreferences {
     type: 'numeric',
     precision: 3,
     scale: 2,
-    // A raw SQL default: a plain 1.85 makes every migration:generate report a false change.
     default: () => '1.85',
     // Postgres returns numeric as a string, so convert it back to a number.
     transformer: {

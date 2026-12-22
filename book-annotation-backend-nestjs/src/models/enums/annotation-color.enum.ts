@@ -1,6 +1,6 @@
 export enum AnnotationColor {
-  Ochre = 'lightyellow',
-  Sage = 'darkseagreen',
-  Rose = 'lightpink',
+  Yellow = 'lightyellow',
+  Green = 'darkseagreen',
+  Red = 'lightpink',
   Blue = 'lightblue',
 }

@@ -2,7 +2,6 @@ import { Column, Entity, CreateDateColumn, Index, PrimaryGeneratedColumn, Update
 } from 'typeorm';
 
 @Entity('works')
-// Expression index on (lower(title), lower(author)); created in a migration, used by upload matching.
 @Index('IDX_works_title_author_lower', { synchronize: false })
 export class Work {
   @PrimaryGeneratedColumn()

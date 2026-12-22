@@ -13,7 +13,7 @@ import { UploadController } from './upload.controller';
 
 @Module({
   imports: [
-    // Files stay in memory only; a bigger file is rejected with 413.
+    // Files stay in memory only, a bigger file is rejected
     MulterModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService<EnvironmentVariables, true>) => ({

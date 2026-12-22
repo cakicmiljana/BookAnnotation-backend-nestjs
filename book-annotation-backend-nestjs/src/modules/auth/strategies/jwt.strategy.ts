@@ -7,7 +7,7 @@ import { JwtPayload } from '../../../common/types/jwt-payload';
 import { EnvironmentVariables } from '../../../config/env.validation';
 import { UsersService } from '../../users/users.service';
 
-// Used by every protected route: reads "Authorization: Bearer <token>".
+// Used by every protected route, reads and validates the bearer token
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   constructor(
@@ -21,8 +21,6 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     });
   }
 
-  // Called only after the token's signature and expiry were checked.
-  // A deleted (or soft-deleted) user is not found, so their old tokens stop working.
   async validate(payload: JwtPayload): Promise<AuthenticatedUser> {
     const user = await this.usersService.findById(payload.sub);
     if (!user) {

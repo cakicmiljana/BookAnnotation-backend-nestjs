@@ -52,8 +52,6 @@ export class NotesService {
     await this.notesRepository.delete({ userId, editionId });
   }
 
-  // all notes, ordered by date
-  // `q` searches the note text and the book's title and author
   async findForNotebook(
     userId: number,
     query: NotebookSearchQueryDto,

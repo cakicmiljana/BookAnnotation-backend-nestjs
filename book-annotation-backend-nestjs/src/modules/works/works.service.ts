@@ -1,9 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { EntityManager, Repository } from 'typeorm';
-import { GetEditionQueryDto } from '../../dtos/editions/get-edition-query.dto';
+import { EntityManager, Repository, SelectQueryBuilder } from 'typeorm';
 import { GetWorkResponse } from '../../dtos/works/get-work.response';
+import { GetWorksQueryDto } from '../../dtos/works/get-works-query.dto';
+import { WorksPageResponse } from '../../dtos/works/works-page.response';
 import { toWorkResponse } from '../../mappers/work.mapper';
+import { EditionSort } from '../../models/enums/edition-sort.enum';
 import { Work } from '../../models/work';
 import { EditionsService } from '../editions/editions.service';
 
@@ -15,27 +17,45 @@ export class WorksService {
     private readonly editionsService: EditionsService,
   ) {}
 
-  async findAllAccessible(
+  // One page of the works that have at least one edition the user can access.
+  async findPage(
     userId: number,
-    query: GetEditionQueryDto,
-  ): Promise<GetWorkResponse[]> {
-    const editions = await this.editionsService.findAccessibleEditions(userId, query);
+    query: GetWorksQueryDto,
+  ): Promise<WorksPageResponse> {
+    const accessibleWorkIds =
+      this.editionsService.accessibleWorkIdsQuery(userId);
+    const worksQuery = this.worksRepository
+      .createQueryBuilder('work')
+      .where(`work.id IN (${accessibleWorkIds.getQuery()})`)
+      .setParameters(accessibleWorkIds.getParameters());
 
-    const works: Work[] = [];
-    const editionCounts = new Map<number, number>();
-    for (const edition of editions) {
-      const count = editionCounts.get(edition.workId);
-      if (count === undefined) {
-        works.push(edition.work);
-        editionCounts.set(edition.workId, 1);
-      } else {
-        editionCounts.set(edition.workId, count + 1);
-      }
+    if (query.q) {
+      worksQuery.andWhere(
+        '(work.title ILIKE :search OR work.author ILIKE :search)',
+        { search: `%${query.q}%` },
+      );
     }
+    this.applySort(worksQuery, query.sort);
 
-    return works.map((work) =>
-      toWorkResponse(work, editionCounts.get(work.id) ?? 0),
+    const [works, total] = await worksQuery
+      .skip((query.page - 1) * query.pageSize)
+      .take(query.pageSize)
+      .getManyAndCount();
+
+    const editionCounts = await this.editionsService.countAccessibleByWorks(
+      userId,
+      works.map((work) => work.id),
     );
+
+    return {
+      items: works.map((work) =>
+        toWorkResponse(work, editionCounts.get(work.id) ?? 0),
+      ),
+      total,
+      page: query.page,
+      pageSize: query.pageSize,
+      totalPages: Math.ceil(total / query.pageSize),
+    };
   }
 
   async findOne(userId: number, workId: number): Promise<GetWorkResponse> {
@@ -52,10 +72,6 @@ export class WorksService {
     return toWorkResponse(work, editionCount);
   }
 
-  /**
-   * Finds a work by title + author (ignoring letter case), or creates it.
-   * Takes the upload's transaction manager, so a new work is rolled back if the upload fails.
-   */
   async findOrCreate(
     manager: EntityManager,
     details: NewWorkDetails,
@@ -80,6 +96,18 @@ export class WorksService {
       publicationYear: details.publicationYear ?? null,
     });
     return manager.save(newWork);
+  }
+
+  private applySort(
+    worksQuery: SelectQueryBuilder<Work>,
+    sort: EditionSort,
+  ): void {
+    if (sort === EditionSort.Author) {
+      worksQuery.orderBy('work.author', 'ASC');
+    } else if (sort === EditionSort.Year) {
+      worksQuery.orderBy('work.publicationYear', 'ASC', 'NULLS LAST');
+    }
+    worksQuery.addOrderBy('work.title', 'ASC').addOrderBy('work.id', 'ASC');
   }
 }
 

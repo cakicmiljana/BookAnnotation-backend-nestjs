@@ -63,7 +63,6 @@ export class AnnotationsController {
     return this.annotationsService.remove(user.id, id);
   }
 
-  // annotations across all editions, ordered by edition title, then startOffset
   @Get('me/annotations')
   getForNotebook(
     @CurrentUser() user: AuthenticatedUser,

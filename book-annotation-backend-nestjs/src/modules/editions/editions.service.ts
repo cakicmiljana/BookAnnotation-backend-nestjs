@@ -45,7 +45,6 @@ export class EditionsService {
     return toEditionResponse(edition, userId);
   }
 
-  // The only place that returns the full text.
   async getContent(
     userId: number,
     editionId: number,
@@ -61,8 +60,6 @@ export class EditionsService {
     };
   }
 
-  // The book details "Editions" tab. A work with no edition the user can see
-  // gives the same 404 as a missing work.
   async findAccessibleByWork(
     userId: number,
     workId: number,
@@ -79,11 +76,37 @@ export class EditionsService {
     return editions.map((edition) => toEditionResponse(edition, userId));
   }
 
-  // Used by WorksService for the work's editionCount.
   countAccessibleByWork(userId: number, workId: number): Promise<number> {
     return this.accessibleToUser(userId)
       .andWhere('edition.workId = :workId', { workId })
       .getCount();
+  }
+
+  async countAccessibleByWorks(
+    userId: number,
+    workIds: number[],
+  ): Promise<Map<number, number>> {
+    const counts = new Map<number, number>();
+    if (workIds.length === 0) {
+      return counts;
+    }
+
+    const rows = await this.accessibleToUser(userId)
+      .select('edition.workId', 'workId')
+      .addSelect('COUNT(edition.id)', 'count')
+      .andWhere('edition.workId IN (:...workIds)', { workIds })
+      .groupBy('edition.workId')
+      .getRawMany<{ workId: number; count: string }>();
+
+    for (const row of rows) {
+      counts.set(Number(row.workId), Number(row.count));
+    }
+    return counts;
+  }
+
+  // ids of works that have at least one edition the user can access
+  accessibleWorkIdsQuery(userId: number): SelectQueryBuilder<Edition> {
+    return this.accessibleToUser(userId).select('edition.workId');
   }
 
   async findAccessibleEdition(
@@ -114,7 +137,7 @@ export class EditionsService {
       .addOrderBy('edition.id', 'ASC');
   }
 
-  // content has `select: false` on the entity, so it is loaded only on request.
+  // content is loaded only on request
   private async loadContent(editionId: number): Promise<string> {
     const edition = await this.editionsRepository.findOneOrFail({
       where: { id: editionId },
@@ -123,7 +146,6 @@ export class EditionsService {
     return edition.content;
   }
 
-  // shared catalogue (no uploader) + user's own uploads
   private accessibleToUser(userId: number): SelectQueryBuilder<Edition> {
     return this.editionsRepository
       .createQueryBuilder('edition')

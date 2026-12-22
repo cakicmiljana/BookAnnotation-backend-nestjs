@@ -10,8 +10,6 @@ import { Observable } from 'rxjs';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 import type { AuthenticatedUser } from '../types/authenticated-user';
 
-// Runs JwtStrategy. Registered globally in AppModule, so every route needs a
-// valid token unless it is marked with @Public().
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {
   constructor(private readonly reflector: Reflector) {
@@ -31,7 +29,6 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     return super.canActivate(context);
   }
 
-  // `info` is the token error from passport-jwt (expired, bad signature, missing, ...).
   handleRequest<TUser = AuthenticatedUser>(
     error: unknown,
     user: TUser | false,

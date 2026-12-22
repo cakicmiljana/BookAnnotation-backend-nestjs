@@ -1,6 +1,5 @@
 export interface ExtractedText {
   text: string;
-  /** Print page count; only known for PDFs */
   pages: number | null;
 }
 

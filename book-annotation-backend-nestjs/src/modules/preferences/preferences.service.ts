@@ -9,8 +9,6 @@ import { ReadingWidth } from '../../models/enums/reading-width.enum';
 import { Theme } from '../../models/enums/theme.enum';
 import { ReadingPreferences } from '../../models/reading-preferences';
 
-// Used until the user saves preferences for the first time.
-// Keep in sync with the column defaults in models/reading-preferences.ts.
 const DEFAULT_PREFERENCES = {
   fontFamily: FontFamily.Serif,
   fontSize: 21,
@@ -35,7 +33,6 @@ export class PreferencesService {
     return toReadingPreferencesResponse(preferences);
   }
 
-  // the first save creates the row
   async upsert(
     userId: number,
     dto: UpdateReadingPreferencesDto,
