@@ -139,6 +139,12 @@ a choice open:
 - **No `scope` parameter in search.** The spec's `scope=opening` (search only the
   first passage) is left out of `GET /editions/:id/search`, because no screen in the
   frontend uses it. Both modes always search the whole edition.
+- **Analysis lenses are reader questions.** Instead of the spec's literary terms
+  (close reading, themes, imagery, symbolism, narrative voice), the lenses are
+  `summary` ("What happens here?"), `meaning` ("What does it mean?"), `characters`
+  ("What does it say about the characters?"), `themes` ("What are the big ideas?")
+  and `style` ("How is it written?"). Imagery, symbolism and narrative voice are
+  covered by `style`. Every lens returns the same response shape.
 - **Rate limits** (`@nestjs/throttler`, counted in memory, per minute): login and
   register 5 per IP address; upload 10 per user; semantic search 30 per user
   (exact search is not limited, because only semantic search calls the embedding
