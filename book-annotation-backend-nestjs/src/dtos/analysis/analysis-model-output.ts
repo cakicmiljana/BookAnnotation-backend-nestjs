@@ -36,3 +36,10 @@ export class AnalysisModelOutput {
   @IsNotEmpty()
   question: string;
 }
+
+// The JSON the model must return for a follow-up question.
+export class FollowUpModelOutput {
+  @IsString()
+  @IsNotEmpty()
+  answer: string;
+}
