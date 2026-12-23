@@ -9,3 +9,5 @@ export const UPLOAD_RATE_LIMIT = { default: { limit: 10, ttl: ONE_MINUTE } };
 export const SEMANTIC_SEARCH_RATE_LIMIT = {
   default: { limit: 30, ttl: ONE_MINUTE },
 };
+// per user: each analysis calls the language model, which costs money
+export const ANALYSIS_RATE_LIMIT = { default: { limit: 10, ttl: ONE_MINUTE } };

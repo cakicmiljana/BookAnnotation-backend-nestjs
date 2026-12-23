@@ -8,6 +8,7 @@ import { AppService } from './app.service';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { databaseConfig } from './config/database.config';
 import { validateEnvironment } from './config/env.validation';
+import { AnalysisModule } from './modules/analysis/analysis.module';
 import { AnnotationsModule } from './modules/annotations/annotations.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { BookmarksModule } from './modules/bookmarks/bookmarks.module';
@@ -41,12 +42,10 @@ import { WorksModule } from './modules/works/works.module';
     NotesModule,
     BookmarksModule,
     SearchModule,
+    AnalysisModule,
     HealthModule,
   ],
   controllers: [AppController],
-  providers: [
-    AppService,
-    { provide: APP_GUARD, useClass: JwtAuthGuard },
-  ],
+  providers: [AppService, { provide: APP_GUARD, useClass: JwtAuthGuard }],
 })
 export class AppModule {}
